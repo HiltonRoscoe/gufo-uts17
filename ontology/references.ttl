@@ -1,0 +1,115 @@
+@prefix uts17: <https://hiltonroscoe.com/ns/gufo/uts17#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Citation record. Not loaded by the spine reasoner.
+# This module imports the citation vocabulary only. It does not import the spine,
+# gUFO, markup, UAX #9, UAX #29, the Character Model, or any other specification.
+# A different edition is a citation. Charts, the FAQ, the glossary, and the Lunde
+# book are named in the bibliography and are not normative publications, so they
+# are not individuals here.
+
+<https://hiltonroscoe.com/ns/gufo/uts17#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    rdfs:label "UTR #17 citation record"@en ;
+    rdfs:comment "Cited editions for Unicode Technical Report #17, revision 9, 2022-11-11. The citation vocabulary is imported here and not from the spine."@en .
+
+# --- T2: an ontology exists, and the cited edition is not the modeled edition ---
+
+uts17:uax9 a markup:ReferencedPublication ;
+    rdfs:label "Unicode Standard Annex #9, Unicode Bidirectional Algorithm"@en ;
+    cit:citedEdition "Unicode Standard Annex #9, undated latest, https://www.unicode.org/reports/tr9/" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax9#> ;
+    rdfs:comment "T2. The report cites the undated annex. Not an import. The bidirectional algorithm is not axiomatized here."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#> cit:modeledEdition "UAX #9 revision 52, 2026-09-01, Unicode 18.0.0" .
+
+uts17:uax29 a markup:ReferencedPublication ;
+    rdfs:label "Unicode Standard Annex #29, Unicode Text Segmentation"@en ;
+    cit:citedEdition "Unicode Standard Annex #29, undated latest, https://www.unicode.org/reports/tr29/" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax29#> ;
+    rdfs:comment "T2. The report cites the undated annex. Not an import. Text segmentation is not axiomatized here."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#> cit:modeledEdition "UAX #29 revision 49, 2026-09-01, Unicode 18.0.0" .
+
+uts17:charmod a markup:ReferencedPublication ;
+    rdfs:label "Character Model for the World Wide Web 1.0: Fundamentals"@en ;
+    cit:citedEdition "Character Model for the World Wide Web 1.0: Fundamentals, undated, http://www.w3.org/TR/charmod" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/charmod#> ;
+    rdfs:comment "T2. The report cites the undated fundamentals URI. Not an import. Same-idea classes are in the alignment module."@en .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#> cit:modeledEdition "Character Model for the World Wide Web 1.0: Fundamentals, W3C Recommendation 15 February 2005" .
+
+# --- T4: named, and no ontology of that edition is imported ---
+
+uts17:isoIec10646 a markup:InternationalStandard , markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 10646"@en ;
+    cit:citedEdition "ISO/IEC 10646, Universal Multiple-Octet Coded Character Set, undated in the report" ;
+    rdfs:comment "T4. No ontology. The report's subset remark does not restate the 10646 subset syntax."@en .
+
+uts17:unicodeLatest a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, latest version"@en ;
+    cit:citedEdition "The Unicode Standard, latest version, https://www.unicode.org/versions/latest/" ;
+    rdfs:comment "T4. gufo-unicode-core has no ontology. Scalar values and UTF byte tables stay with the Standard."@en .
+
+uts17:unicode150 a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 15.0.0"@en ;
+    cit:citedEdition "The Unicode Standard, Version 15.0.0, 2022, https://www.unicode.org/versions/Unicode15.0.0/" ;
+    rdfs:comment "T4. The report names this version beside the latest-version URL. Not an import."@en .
+
+uts17:bocu a markup:ReferencedPublication ;
+    rdfs:label "Unicode Technical Note #6, BOCU-1"@en ;
+    cit:citedEdition "Unicode Technical Note #6, BOCU-1, undated, https://www.unicode.org/notes/tn6/" ;
+    rdfs:comment "T4. No ontology. A compression note, not a transfer encoding syntax of this model."@en .
+
+uts17:scsu a markup:ReferencedPublication ;
+    rdfs:label "Unicode Technical Standard #6, SCSU"@en ;
+    cit:citedEdition "Unicode Technical Standard #6, A Standard Compression Scheme for Unicode, undated, https://www.unicode.org/reports/tr6/" ;
+    rdfs:comment "T4. No ontology."@en .
+
+uts17:charmapml a markup:ReferencedPublication ;
+    rdfs:label "Unicode Technical Report #22, CharMapML"@en ;
+    cit:citedEdition "Unicode Technical Report #22, Character Mapping Markup Language, undated, https://www.unicode.org/reports/tr22/" ;
+    rdfs:comment "T4. No ontology. The XML syntax of a character map is not axiomatized here."@en .
+
+uts17:propertyModel a markup:ReferencedPublication ;
+    rdfs:label "Unicode Technical Report #23, character property model"@en ;
+    cit:citedEdition "Unicode Technical Report #23, The Unicode Character Property Model, undated, https://www.unicode.org/reports/tr23/" ;
+    rdfs:comment "T4. No ontology."@en .
+
+uts17:cdra a markup:ReferencedPublication ;
+    rdfs:label "IBM Character Data Representation Architecture"@en ;
+    cit:citedEdition "Character Data Representation Architecture Reference and Registry, IBM, undated" ;
+    rdfs:comment "T4. No ontology. The report names CDRA as a model this report extends. CDRA classes are not declared here."@en .
+
+uts17:ianaCharsets a markup:ReferencedPublication ;
+    rdfs:label "IANA charset registry"@en ;
+    cit:citedEdition "IANA charset assignments, http://www.iana.org/assignments/character-sets" ;
+    rdfs:comment "T4. No ontology. Registry rows are not character classes."@en .
+
+uts17:rfc2130 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2130"@en ;
+    cit:citedEdition "RFC 2130, The Report of the IAB Character Set Workshop, April 1997" ;
+    rdfs:comment "T4. No ontology. The IAB three-level model is the model this report extends to four levels. Those three levels are not classes here."@en .
+
+uts17:rfc2277 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2277"@en ;
+    cit:citedEdition "RFC 2277, IETF Policy on Character Sets and Languages, January 1998, BCP 18" ;
+    rdfs:comment "T4. No ontology."@en .
+
+uts17:rfc3492 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3492, Punycode"@en ;
+    cit:citedEdition "RFC 3492, Punycode, March 2003" ;
+    rdfs:comment "T4. No ontology of this edition. Punycode is not a transfer encoding syntax individual beyond the citation."@en .
+
+uts17:stabilityPolicy a markup:ReferencedPublication ;
+    rdfs:label "Unicode Character Encoding Stability Policies"@en ;
+    cit:citedEdition "Unicode Character Encoding Stability Policies, undated, https://www.unicode.org/policies/stability_policy.html" ;
+    rdfs:comment "T4. No ontology. The additive-since-2.0 statement in the model module is the report's own sentence, not a copy of the policy."@en .
+
+uts17:ucd a markup:ReferencedPublication ;
+    rdfs:label "Unicode Character Database"@en ;
+    cit:citedEdition "Unicode Character Database, https://www.unicode.org/ucd/" ;
+    rdfs:comment "T4. The citation is the database overview, not UAX #44. No character property is declared here."@en .

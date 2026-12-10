@@ -1,0 +1,29 @@
+FILE references/tr17-9.html
+SECTIONS
+unicode-technical-report-17		Unicode® Technical Report #17
+unicode-character-encoding-model		Unicode Character Encoding Model
+summary	unicode-character-encoding-model	Summary
+status	unicode-character-encoding-model	Status
+contents	unicode-character-encoding-model	 Contents 
+1-the-unicode-character-encoding-model	unicode-character-encoding-model	1  The Unicode Character Encoding Model 
+2-abstract-character-repertoire	unicode-character-encoding-model	2 Abstract Character  Repertoire 
+2-1-versioning	2-abstract-character-repertoire	 2.1 Versioning 
+2-2-characters-versus-glyphs	2-abstract-character-repertoire	2.2  Characters versus Glyphs 
+2-3-compatibility-and-user-perceived-characters	2-abstract-character-repertoire	2.3  Compatibility  and User-perceived Characters
+2-4-subsets	2-abstract-character-repertoire	2.4  Subsets 
+3-coded-character-set-ccs	unicode-character-encoding-model	3  Coded Character Set (CCS) 
+3-1-character-naming	3-coded-character-set-ccs	3.1  Character Naming 
+3-2-codespaces	3-coded-character-set-ccs	3.2  Codespaces 
+4-character-encoding-form-cef	unicode-character-encoding-model	4  Character Encoding Form  (CEF)
+5-character-encoding-scheme-ces	unicode-character-encoding-model	5  Character Encoding Scheme (CES) 
+5-1-byte-order	5-character-encoding-scheme-ces	5.1  Byte Order 
+6-character-maps	unicode-character-encoding-model	6  Character Maps 
+7-transfer-encoding-syntax-tes	unicode-character-encoding-model	7  Transfer Encoding Syntax  (TES)
+8-data-types-and-api-binding	unicode-character-encoding-model	8  Data Types and API Binding 
+8-1-strings	8-data-types-and-api-binding	8.1  Strings 
+9-definitions-and-acronyms	unicode-character-encoding-model	9  Definitions and Acronyms 
+UTF	unicode-character-encoding-model	 References 
+W3CCharMod	unicode-character-encoding-model	 Acknowledgements 
+modifications	unicode-character-encoding-model	 Modifications 
+PRODUCTIONS
+PROVISIONS

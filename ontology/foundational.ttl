@@ -1,0 +1,70 @@
+@prefix uts17: <https://hiltonroscoe.com/ns/gufo/uts17#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts17#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Unicode Character Encoding Model spine"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment """
+        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this module. Domain classes are in
+        ontology/model.ttl. The alignment module is ontology/alignment-charmod.ttl.
+        The citation record is ontology/references.ttl. That file imports
+        https://hiltonroscoe.com/ns/gufo/citation# . This spine does not.
+        The ontology is licensed under CC BY 4.0.
+
+        Pinned edition: Unicode Technical Report #17, Unicode Character Encoding
+        Model, revision 9, 2022-11-11,
+        https://www.unicode.org/reports/tr17/tr17-9.html.
+        The undated latest URL is not this pin. No corrigendum is pinned.
+        The report's status says a UTR contains informative material. It also
+        says other specifications may cite the report as a normative reference.
+
+        Reference rows, before any axiom. The same rows are in docs/clause-map.md.
+        gUFO. Import. http://purl.org/nemo/gufo# . Not a reference-table choice.
+        markup. Import. https://hiltonroscoe.com/ns/gufo/markup# .
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in that ontology.
+        UAX #9. T2. Cited edition is the undated latest at
+        https://www.unicode.org/reports/tr9/ . Modeled edition is UAX #9
+        revision 52, 2026-09-01, Unicode 18.0.0, ontology
+        https://hiltonroscoe.com/ns/gufo/uax9# . Citation, not an import.
+        This report does not axiomatize the bidirectional algorithm.
+        UAX #29. T2. Cited edition is the undated latest at
+        https://www.unicode.org/reports/tr29/ . Modeled edition is UAX #29
+        revision 49, 2026-09-01, Unicode 18.0.0, ontology
+        https://hiltonroscoe.com/ns/gufo/uax29# . Citation, not an import.
+        This report does not axiomatize text segmentation.
+        Character Model for the World Wide Web 1.0: Fundamentals. T2.
+        Cited edition is the undated http://www.w3.org/TR/charmod .
+        Modeled edition is the W3C Recommendation of 15 February 2005, ontology
+        https://hiltonroscoe.com/ns/gufo/charmod# . Citation, not an import.
+        Same-idea classes use markup:alignsWith in the alignment module.
+        They are not subclasses. The spine does not import that ontology.
+        The Unicode Standard (latest, and Version 15.0.0), ISO/IEC 10646,
+        UTR #22, UTR #23, UTS #6, UTN #6, RFC 2130, RFC 2277, RFC 3492,
+        the IANA charset registry, IBM CDRA, the Unicode Character Database,
+        and the Unicode stability policy are T4. No ontology is imported.
+        gufo-unicode-core has no ontology. Charts, the FAQ, the glossary,
+        and the Lunde book are named in the bibliography and are not
+        individuals of markup:NormativePublication.
+        T1 does not match. This report is not a named shared model.
+
+        Follow gufo-harness/docs/gufo-use-rules.md. Do not paste specification text.
+        uts17:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+dcterms:license a owl:AnnotationProperty .
+
+uts17:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

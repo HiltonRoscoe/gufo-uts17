@@ -1,0 +1,190 @@
+@prefix uts17: <https://hiltonroscoe.com/ns/gufo/uts17#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Leaf manifest for UTR #17 revision 9. Not loaded by the reasoner.
+# The report does not mark clauses as normative. isNormative is false.
+# A section that states its own constructs is a leaf even when it has subsections.
+# Front matter, the references, the acknowledgements, and the modifications
+# are not leaves. Extractor ids are in ontology/extracted-manifest.txt.
+
+<https://hiltonroscoe.com/ns/gufo/uts17#clauses> a owl:Ontology ;
+    dc:title "gUFO-Unicode Character Encoding Model clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration for Unicode Technical Report #17, revision 9. Not part of the reasoned ontology."@en .
+
+cov:isNormative a owl:DatatypeProperty .
+cov:isLeaf a owl:DatatypeProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+cov:clauseTitle a owl:AnnotationProperty .
+cov:parentClause a owl:AnnotationProperty .
+cov:owningPhase a owl:AnnotationProperty .
+
+uts17:Clause-0 a cov:Clause ;
+    cov:clauseNumber "0" ;
+    cov:clauseTitle "Unicode character encoding model" ;
+    cov:isNormative false ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+uts17:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "The Unicode character encoding model" ;
+    cov:isNormative false ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-0 .
+
+uts17:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Abstract character repertoire" ;
+    cov:isNormative false ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-0 .
+
+uts17:Clause-2-1 a cov:Clause ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "Versioning" ;
+    cov:isNormative false ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-2 .
+
+uts17:Clause-2-2 a cov:Clause ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "Characters versus glyphs" ;
+    cov:isNormative false ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-2 .
+
+uts17:Clause-2-3 a cov:Clause ;
+    cov:clauseNumber "2.3" ;
+    cov:clauseTitle "Compatibility and user-perceived characters" ;
+    cov:isNormative false ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-2 .
+
+uts17:Clause-2-4 a cov:Clause ;
+    cov:clauseNumber "2.4" ;
+    cov:clauseTitle "Subsets" ;
+    cov:isNormative false ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-2 .
+
+uts17:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Coded character set" ;
+    cov:isNormative false ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-0 .
+
+uts17:Clause-3-1 a cov:Clause ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "Character naming" ;
+    cov:isNormative false ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-3 .
+
+uts17:Clause-3-2 a cov:Clause ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "Codespaces" ;
+    cov:isNormative false ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-3 .
+
+uts17:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "Character encoding form" ;
+    cov:isNormative false ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-0 .
+
+uts17:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Character encoding scheme" ;
+    cov:isNormative false ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-0 .
+
+uts17:Clause-5-1 a cov:Clause ;
+    cov:clauseNumber "5.1" ;
+    cov:clauseTitle "Byte order" ;
+    cov:isNormative false ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-5 .
+
+uts17:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ;
+    cov:clauseTitle "Character maps" ;
+    cov:isNormative false ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-0 .
+
+uts17:Clause-7 a cov:Clause ;
+    cov:clauseNumber "7" ;
+    cov:clauseTitle "Transfer encoding syntax" ;
+    cov:isNormative false ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-0 .
+
+uts17:Clause-8 a cov:Clause ;
+    cov:clauseNumber "8" ;
+    cov:clauseTitle "Data types and API binding" ;
+    cov:isNormative false ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-0 .
+
+uts17:Clause-8-1 a cov:Clause ;
+    cov:clauseNumber "8.1" ;
+    cov:clauseTitle "Strings" ;
+    cov:isNormative false ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-8 .
+
+uts17:Clause-9 a cov:Clause ;
+    cov:clauseNumber "9" ;
+    cov:clauseTitle "Definitions and acronyms" ;
+    cov:isNormative false ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-0 .
+
+uts17:Clause-references a cov:Clause ;
+    cov:clauseNumber "references" ;
+    cov:clauseTitle "References" ;
+    cov:isNormative false ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-0 .
+
+uts17:Clause-acknowledgements a cov:Clause ;
+    cov:clauseNumber "acknowledgements" ;
+    cov:clauseTitle "Acknowledgements" ;
+    cov:isNormative false ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-0 .
+
+uts17:Clause-modifications a cov:Clause ;
+    cov:clauseNumber "modifications" ;
+    cov:clauseTitle "Modifications" ;
+    cov:isNormative false ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts17:Clause-0 .

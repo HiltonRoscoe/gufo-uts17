@@ -1,0 +1,103 @@
+@prefix uts17: <https://hiltonroscoe.com/ns/gufo/uts17#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# One registry row per leaf. Not loaded by the reasoner.
+# Every row is encoded. The report has no RFC 2119 requirements, so no leaf
+# is closed by a recorded rationale. Numeric bounds in the report are data
+# on codespace individuals, not not-applicable leaves.
+
+<https://hiltonroscoe.com/ns/gufo/uts17#coverage> a owl:Ontology ;
+    dc:title "gUFO-Unicode Character Encoding Model coverage registry"@en ;
+    rdfs:comment "Coverage registry for Unicode Technical Report #17, revision 9. Not part of the reasoned ontology."@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+cov:status a owl:AnnotationProperty .
+cov:addressedBy a owl:AnnotationProperty .
+
+uts17:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts17:CharacterEncodingModel .
+
+uts17:Coverage-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts17:AbstractCharacterRepertoire , uts17:FixedRepertoire , uts17:OpenRepertoire .
+
+uts17:Coverage-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts17:RepertoireVersion , uts17:additiveSince .
+
+uts17:Coverage-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts17:AbstractCharacter , uts17:Glyph .
+
+uts17:Coverage-2-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts17:CompatibilityCharacter .
+
+uts17:Coverage-2-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts17:RepertoireSubset , uts17:subsetOf .
+
+uts17:Coverage-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts17:CodedCharacterSet , uts17:CodePoint , uts17:EncodedCharacter .
+
+uts17:Coverage-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts17:NormativeCharacterName , uts17:AnnotativeCharacterName .
+
+uts17:Coverage-3-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts17:Codespace .
+
+uts17:Coverage-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts17:CharacterEncodingForm , uts17:CodeUnit , uts17:CodeUnitSequence .
+
+uts17:Coverage-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts17:CharacterEncodingScheme , uts17:SimpleCharacterEncodingScheme , uts17:CompoundCharacterEncodingScheme .
+
+uts17:Coverage-5-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts17:ByteOrder .
+
+uts17:Coverage-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "6" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts17:CharacterMap , uts17:SimpleCharacterMap , uts17:CompoundCharacterMap .
+
+uts17:Coverage-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "7" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts17:TransferEncodingSyntax .
+
+uts17:Coverage-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "8" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts17:ProgrammingLanguageBinding .
+
+uts17:Coverage-8-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts17:String .
+
+uts17:Coverage-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "9" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts17:CharacterEncodingModel .
