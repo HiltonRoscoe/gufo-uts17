@@ -1,0 +1,14 @@
+context Uts17RepertoireExtension /* Shallow carriers for clause 2.1. Repertoire is uts17:OpenRepertoire. Phase is machine state and is not a gUFO class. Fixed repertoires are not in this set. additiveSince stays a datatype property of the ontology. The model module does not import this file. */
+
+sets
+  Repertoire /* Individuals of uts17:OpenRepertoire. */
+  Phase /* current or extended. Not an OWL class. */
+
+constants
+  current
+  extended
+
+axioms
+  @phases partition(Phase,{current},{extended}) /* The two phases are distinct and exhaust Phase. */
+
+end

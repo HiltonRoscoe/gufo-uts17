@@ -1,0 +1,509 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix uts17: <https://hiltonroscoe.com/ns/gufo/uts17#> .
+
+# Sentences of UTR #17 revision 9 considered for Rodin.
+# Not part of the reasoned ontology. ontology/model.ttl does not import this
+# document or the vocabulary. Rows name OWL IRIs. They do not owl:imports
+# the model module.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/uts17#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "UTR #17 Event-B coverage"@en ;
+    rdfs:comment "Sentences of Unicode Technical Report #17 revision 9 considered for Rodin. Developments are the directories under eventb/."@en .
+
+# --- repertoire constitution (clause 2) ------------------------------------
+
+uts17:EventB-constitution-repertoire a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "context" ;
+    ebcov:subject uts17:FixedRepertoire ;
+    ebcov:rodinComponent "Uts17RepertoireConstitution.buc" ;
+    ebcov:rodinElement "Repertoire" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#FixedRepertoire; class: Classification; claim: carrier set. The set names fixed-repertoire individuals. An open repertoire is not a member."@en ;
+    rdfs:label "constitution repertoire carrier"@en .
+
+uts17:EventB-constitution-character a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "context" ;
+    ebcov:subject uts17:AbstractCharacter ;
+    ebcov:rodinComponent "Uts17RepertoireConstitution.buc" ;
+    ebcov:rodinElement "Character" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#AbstractCharacter; class: Classification; claim: carrier set. The added character stays a separate individual from the repertoire."@en ;
+    rdfs:label "constitution character carrier"@en .
+
+uts17:EventB-constitution-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uts17RepertoireConstitution.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition decided constituted. Axiom phases partitions Phase into decided and constituted. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "constitution phase"@en .
+
+uts17:EventB-constitute a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "machine" ;
+    ebcov:subject uts17:FixedRepertoire ;
+    ebcov:rodinComponent "RepertoireConstitution.bum" ;
+    ebcov:rodinElement "constitute" ;
+    ebcov:guard "phase=decided" ;
+    ebcov:guard "repertoire∈Repertoire" ;
+    ebcov:guard "character∈Character" ;
+    ebcov:action "phase ≔ constituted" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#FixedRepertoire; class: Transition; claim: decided, after constituted. Clause 2 constitutes a new repertoire when an abstract character is added to a repertoire that has already been decided, and that repertoire is not changed. The character and the repertoire stay distinct. No class in the closure types the addition."@en ;
+    rdfs:label "constitution event"@en .
+
+uts17:EventB-constitute-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uts17:FixedRepertoire ;
+    ebcov:rodinComponent "RepertoireConstitution_flag.bum" ;
+    ebcov:rodinElement "constitute" ;
+    ebcov:refines "constitute" ;
+    ebcov:guard "phase=decided" ;
+    ebcov:guard "repertoire∈Repertoire" ;
+    ebcov:guard "character∈Character" ;
+    ebcov:action "phase ≔ constituted" ;
+    ebcov:action "constitutedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#FixedRepertoire; class: Transition; claim: decided, after constituted. The concrete event sets the flag as the phase becomes constituted."@en ;
+    rdfs:label "constitution refinement"@en .
+
+uts17:EventB-constitution-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RepertoireConstitution_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals constituted exactly when the flag is true. The flag is machine state, not a second repertoire class."@en ;
+    rdfs:label "constitution gluing invariant"@en .
+
+uts17:EventB-constitution-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RepertoireConstitution_flag.bum" ;
+    ebcov:rodinElement "constitutedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a constituted repertoire. The variable is not a gUFO class."@en ;
+    rdfs:label "constitution flag"@en .
+
+# --- repertoire extension (clause 2.1) --------------------------------------
+
+uts17:EventB-extension-repertoire a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "context" ;
+    ebcov:subject uts17:OpenRepertoire ;
+    ebcov:rodinComponent "Uts17RepertoireExtension.buc" ;
+    ebcov:rodinElement "Repertoire" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#OpenRepertoire; class: Classification; claim: carrier set. The set names open-repertoire individuals. A fixed repertoire is not a member."@en ;
+    rdfs:label "extension repertoire carrier"@en .
+
+uts17:EventB-extension-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uts17RepertoireExtension.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition current extended. Axiom phases partitions Phase into current and extended. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "extension phase"@en .
+
+uts17:EventB-extend a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject uts17:OpenRepertoire ;
+    ebcov:rodinComponent "RepertoireExtension.bum" ;
+    ebcov:rodinElement "extend" ;
+    ebcov:guard "phase=current" ;
+    ebcov:guard "repertoire∈Repertoire" ;
+    ebcov:action "phase ≔ extended" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#OpenRepertoire; class: Transition; claim: current, after extended. Clause 2.1 extends an open repertoire when an amendment that contains additional characters is published. The after-state is not constituted. https://hiltonroscoe.com/ns/gufo/uts17#EventB-constitute is the one machine row whose event is none, so this after-state is its own abstract event. additiveSince stays the datatype property. No class in the closure types the publication."@en ;
+    rdfs:label "extension event"@en .
+
+uts17:EventB-extend-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uts17:OpenRepertoire ;
+    ebcov:rodinComponent "RepertoireExtension_flag.bum" ;
+    ebcov:rodinElement "extend" ;
+    ebcov:refines "extend" ;
+    ebcov:guard "phase=current" ;
+    ebcov:guard "repertoire∈Repertoire" ;
+    ebcov:action "phase ≔ extended" ;
+    ebcov:action "extendedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#OpenRepertoire; class: Transition; claim: current, after extended. The concrete event sets the flag as the phase becomes extended."@en ;
+    rdfs:label "extension refinement"@en .
+
+uts17:EventB-extension-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RepertoireExtension_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals extended exactly when the flag is true. The flag is machine state, not a second repertoire class."@en ;
+    rdfs:label "extension gluing invariant"@en .
+
+uts17:EventB-extension-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RepertoireExtension_flag.bum" ;
+    ebcov:rodinElement "extendedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of an extended repertoire. The variable is not a gUFO class."@en ;
+    rdfs:label "extension flag"@en .
+
+# --- recorded transitions that share event none -----------------------------
+
+uts17:EventB-byte-reversal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: opposite the processor, after reversed. Clause 5.1 byte-reverses the data before processing only when the stream's byte order is opposite the processor that reads it. No class in the closure types that reversal, and the byte sequence is not a class. https://hiltonroscoe.com/ns/gufo/uts17#EventB-constitute and https://hiltonroscoe.com/ns/gufo/uts17#EventB-extend are both machine rows whose event is none, so this sentence is not given a third machine."@en ;
+    rdfs:label "byte reversal"@en .
+
+uts17:EventB-bom-signal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uts17:ByteOrder ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#ByteOrder; class: Transition; claim: mark present at the head, after signaled. Clause 5.1 uses a byte order mark at the head of a data stream to signal the byte order. The mark and the order stay distinct individuals. No class in the closure types the signal. https://hiltonroscoe.com/ns/gufo/uts17#EventB-constitute and https://hiltonroscoe.com/ns/gufo/uts17#EventB-extend are both machine rows whose event is none, so this sentence is not given a third machine."@en ;
+    rdfs:label "byte order mark signal"@en .
+
+uts17:EventB-transfer-reversal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: converting syntax on receipt, after restored. Clause 7 reverses a transfer encoding that converts characters, such as quoted-printable, on receipt, and restores the text in the designated encoding scheme. A width tag is not that event. No class in the closure types the reversal, and the byte stream is not a class. https://hiltonroscoe.com/ns/gufo/uts17#EventB-constitute and https://hiltonroscoe.com/ns/gufo/uts17#EventB-extend are both machine rows whose event is none, so this sentence is not given a third machine."@en ;
+    rdfs:label "transfer reversal"@en .
+
+uts17:EventB-utf16-conversion a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uts17:CharacterEncodingForm ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#CharacterEncodingForm; class: Transition; claim: external data, after UTF-16. Clause 8 converts external data in another encoding form to UTF-16 before the Java binding uses it. No class in the closure types the conversion. https://hiltonroscoe.com/ns/gufo/uts17#EventB-constitute and https://hiltonroscoe.com/ns/gufo/uts17#EventB-extend are both machine rows whose event is none, so this sentence is not given a third machine."@en ;
+    rdfs:label "UTF-16 conversion"@en .
+
+# --- not imported and undetermined ------------------------------------------
+
+uts17:EventB-open-collection a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. Clause 2.4 says an open collection of ISO/IEC 10646 becomes a fixed collection when its last open code position is filled. Neither collection is a class of https://hiltonroscoe.com/ns/gufo/uts17#model. ISO/IEC 10646 is a citation and has no ontology IRI. uts17:FixedRepertoire is the clause 2 identity, not that collection."@en ;
+    rdfs:label "open collection becomes fixed"@en .
+
+uts17:EventB-future-assignment a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uts17:UnassignedCodeUnitSequence ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#UnassignedCodeUnitSequence; class: Undetermined; claim: unresolved. Clause 4 says an unassigned sequence may receive an assignment in some future version and does not choose an assignment."@en ;
+    rdfs:label "future assignment"@en .
+
+uts17:EventB-user-defined a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uts17:UserDefinedCharacter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#UserDefinedCharacter; class: Undetermined; claim: unresolved. Clause 4 leaves the meaning of a user-defined character to an agreement outside the standard and does not choose a meaning."@en ;
+    rdfs:label "user-defined meaning"@en .
+
+uts17:EventB-scsu a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uts17:CompressingCharacterEncodingScheme ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#CompressingCharacterEncodingScheme; class: Undetermined; claim: unresolved. Clause 5 says the same input string may result in different SCSU byte sequences and does not choose one sequence."@en ;
+    rdfs:label "SCSU byte sequence"@en .
+
+uts17:EventB-binding-width a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uts17:ProgrammingLanguageBinding ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#ProgrammingLanguageBinding; class: Undetermined; claim: unresolved. Clause 8 leaves the width of char and wchar_t in C and C++ implementation-defined and does not choose a width."@en ;
+    rdfs:label "C and C++ width"@en .
+
+uts17:EventB-wchar-repertoire a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uts17:ProgrammingLanguageBinding ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#ProgrammingLanguageBinding; class: Undetermined; claim: unresolved. Clause 8 does not guarantee that wchar_t is a specific character set and does not choose one."@en ;
+    rdfs:label "wchar_t character set"@en .
+
+uts17:EventB-unpredictable a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uts17:ProgrammingLanguageBinding ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#ProgrammingLanguageBinding; class: Undetermined; claim: unresolved. Clause 8 says the result is unpredictable when a byte-oriented copy is applied to UTF-16 data that contains an embedded NUL, and it chooses no result."@en ;
+    rdfs:label "mismatched copy"@en .
+
+# --- left in OWL ------------------------------------------------------------
+
+uts17:EventB-model-levels a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:CharacterEncodingModel ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#CharacterEncodingModel; class: Shape; claim: order abstract character repertoire, coded character set, character encoding form, character encoding scheme. Clause 1 lists the four levels as parts of one model. The shape is not a phase. The character map and the transfer encoding syntax sit beside those levels."@en ;
+    rdfs:label "four levels"@en .
+
+uts17:EventB-repertoire-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:AbstractCharacterRepertoire ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#AbstractCharacterRepertoire; class: Classification; claim: inherence AbstractCharacter. Clause 2 defines a repertoire as an unordered set of abstract characters. Membership is part of the repertoire. The set is not a phase."@en ;
+    rdfs:label "repertoire membership"@en .
+
+uts17:EventB-repertoire-partition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:AbstractCharacterRepertoire ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#AbstractCharacterRepertoire; class: Classification; claim: disjoint FixedRepertoire OpenRepertoire. Clause 2 partitions repertoires into fixed and open. The two subclasses stay disjoint."@en ;
+    rdfs:label "fixed and open"@en .
+
+uts17:EventB-open-potential a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:OpenRepertoire ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#OpenRepertoire; class: Classification; claim: inherence OpenRepertoire. Clause 2 says an open repertoire may contain an abstract character that is not yet known. That is a property of the set, not an amendment."@en ;
+    rdfs:label "open potential membership"@en .
+
+uts17:EventB-version-enumeration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:RepertoireVersion ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#RepertoireVersion; class: Classification; claim: functional versionOf. Clause 2.1 identifies a version by the abstract characters enumerated for that edition. The enumeration is part of the version."@en ;
+    rdfs:label "version enumeration"@en .
+
+uts17:EventB-additive a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:OpenRepertoire ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#OpenRepertoire; class: Classification; claim: functional additiveSince. Clause 2.1 says that from Unicode 2.0 the repertoire does not remove a character. The version is part of the repertoire. The earlier discontinuities are history of those editions, not a removal law for every version."@en ;
+    rdfs:label "additive since 2.0"@en .
+
+uts17:EventB-update-version a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:RepertoireVersion ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#RepertoireVersion; class: Classification; claim: cardinality RepertoireVersion. Clause 2.1 says an update version amends text and the character database and does not add to the repertoire. The version's enumeration stays as it is."@en ;
+    rdfs:label "update version"@en .
+
+uts17:EventB-repertoire-alignment a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:OpenRepertoire ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#OpenRepertoire; class: Classification; claim: functional OpenRepertoire. Clause 2.1 keeps the Unicode repertoire and the ISO/IEC 10646 repertoire aligned by coordinating publication. The alignment is a standing fact. The 10646 document is a citation."@en ;
+    rdfs:label "repertoire alignment"@en .
+
+uts17:EventB-character-glyph a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:AbstractCharacter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#AbstractCharacter; class: Classification; claim: disjoint Glyph. Clause 2.2 distinguishes an abstract character from a glyph. Identity is not a picture."@en ;
+    rdfs:label "character and glyph"@en .
+
+uts17:EventB-glyph-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:Glyph ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#Glyph; class: Shape; claim: order AbstractCharacter Glyph. Clause 2.2 says glyphs and characters are not in one-to-one correspondence and that glyph order need not follow character order. The individuals are present together. The shape is not a phase. The bidirectional algorithm is the cited annex, not a second sentence."@en ;
+    rdfs:label "glyph correspondence"@en .
+
+uts17:EventB-compatibility a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:CompatibilityCharacter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#CompatibilityCharacter; class: Classification; claim: subclass AbstractCharacter. Clause 2.3 keeps compatibility characters so that an earlier encoding can be mapped without loss. The report says there is no definitive list, so the class is not an enumeration."@en ;
+    rdfs:label "compatibility character"@en .
+
+uts17:EventB-user-perceived a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:AbstractCharacter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#AbstractCharacter; class: Classification; claim: cardinality CodePoint. Clause 2.3 says a user-perceived character may be several code points, and one code point may be several characters. That is not a one-to-one link. Text segmentation is the cited annex, not a second sentence."@en ;
+    rdfs:label "user-perceived character"@en .
+
+uts17:EventB-subset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:RepertoireSubset ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#RepertoireSubset; class: Classification; claim: functional subsetOf. Clause 2.4 limits a repertoire to some of the abstract characters of a wider repertoire. An implementation may support that subset. The 10646 subset syntax is a citation and adds no claim of its own."@en ;
+    rdfs:label "repertoire subset"@en .
+
+uts17:EventB-coded-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:CodedCharacterSet ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#CodedCharacterSet; class: Classification; claim: functional CodedCharacterSet. Clause 3 defines a coded character set as a mapping from abstract characters to nonnegative integers. The integers need not be contiguous. The mapping is part of the set. Unicode scalar value D76 is the cited standard, not a second sentence."@en ;
+    rdfs:label "coded character set"@en .
+
+uts17:EventB-code-point a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:CodePoint ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#CodePoint; class: Classification; claim: disjoint AbstractCharacter. Clause 3 says the integer assigned to an abstract character is a code point, and a code point is not a character."@en ;
+    rdfs:label "code point"@en .
+
+uts17:EventB-encoded-character a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:EncodedCharacter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#EncodedCharacter; class: Classification; claim: cardinality inCodedCharacterSet. Clause 3 says an encoded character is an abstract character that one coded character set maps to one code point."@en ;
+    rdfs:label "encoded character"@en .
+
+uts17:EventB-character-name a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:NormativeCharacterName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#NormativeCharacterName; class: Classification; claim: disjoint AnnotativeCharacterName. Clause 3.1 gives an SC2 coded character set a unique name for each abstract character, and it treats other names as annotative. The report does not require the unique name of every proprietary set."@en ;
+    rdfs:label "character name"@en .
+
+uts17:EventB-codespace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" , "3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:Codespace ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#Codespace; class: Classification; claim: functional lowerBound. Clause 2 bounds the Unicode integers, and clause 3.2 defines a codespace as the numerical space of a coded character set. The Unicode codespace is 0 through 10FFFF. Disallowed ranges are part of that space. The bounds are data on the codespace."@en ;
+    rdfs:label "codespace"@en .
+
+uts17:EventB-encoding-form a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:CharacterEncodingForm ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#CharacterEncodingForm; class: Classification; claim: functional usesCodeUnit. Clause 4 defines an encoding form as a mapping from the integers of a coded character set to sequences of code units. The mapping is part of the form. UTF-8, UTF-16, UTF-32, UCS-2, and UCS-4 are examples, and the class is not closed by those names. The Unicode byte tables are the cited standard, not a second sentence."@en ;
+    rdfs:label "encoding form"@en .
+
+uts17:EventB-width-partition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:CharacterEncodingForm ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#CharacterEncodingForm; class: Classification; claim: disjoint FixedWidthEncodingForm VariableWidthEncodingForm. Clause 4 partitions encoding forms into fixed width and variable width, and the two subclasses exhaust the class."@en ;
+    rdfs:label "fixed and variable width"@en .
+
+uts17:EventB-code-unit-width a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:CodeUnit ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#CodeUnit; class: Classification; claim: functional codeUnitWidth. Clause 4 states the code unit widths eight, sixteen, and thirty-two. A code unit is not an abstract character and not a code point. The width is part of the unit."@en ;
+    rdfs:label "code unit width"@en .
+
+uts17:EventB-sequence-reading a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:CodeUnitSequence ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#CodeUnitSequence; class: Classification; claim: disjoint IllFormedCodeUnitSequence UnassignedCodeUnitSequence AssignedCodeUnitSequence. Clause 4 reads a code unit sequence as ill-formed, unassigned, or assigned. The three readings are present as classifications of one sequence, and they are pairwise disjoint."@en ;
+    rdfs:label "sequence readings"@en .
+
+uts17:EventB-noncharacter a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:Noncharacter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#Noncharacter; class: Classification; claim: subclass UserDefinedCharacter. Clause 4 says a noncharacter is an internal-use user-defined character not intended for public interchange."@en ;
+    rdfs:label "noncharacter"@en .
+
+uts17:EventB-encoding-scheme a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:CharacterEncodingScheme ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#CharacterEncodingScheme; class: Classification; claim: disjoint CharacterEncodingForm. Clause 5 defines a scheme as a reversible transformation from code unit sequences to bytes. The transformation is part of the scheme. A scheme is not an encoding form."@en ;
+    rdfs:label "encoding scheme"@en .
+
+uts17:EventB-scheme-partition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:CharacterEncodingScheme ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#CharacterEncodingScheme; class: Classification; claim: disjoint SimpleCharacterEncodingScheme CompoundCharacterEncodingScheme CompressingCharacterEncodingScheme. Clause 5 partitions schemes into simple, compound, and compressing, and the three subclasses exhaust the class."@en ;
+    rdfs:label "scheme kinds"@en .
+
+uts17:EventB-simple-scheme a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:SimpleCharacterEncodingScheme ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#SimpleCharacterEncodingScheme; class: Classification; claim: functional SimpleCharacterEncodingScheme. Clause 5 maps each code unit of a simple scheme to one unique byte sequence, in code-unit order. Uniqueness is part of the scheme."@en ;
+    rdfs:label "simple scheme"@en .
+
+uts17:EventB-shift-scheme a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:ShiftCompoundScheme ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#ShiftCompoundScheme; class: Classification; claim: cardinality shiftsAmong. Clause 5 says a shift compound uses at least two simple schemes and a shift that is not itself one of those schemes. The schemes are parts of the compound. The shape of that list is not a phase. Different byte sequences for one code-unit sequence can still be recovered, and that recovery is part of the scheme."@en ;
+    rdfs:label "shift compound"@en .
+
+uts17:EventB-bom-scheme a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:BomPrefixedScheme ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#BomPrefixedScheme; class: Classification; claim: cardinality BomPrefixedScheme. Clause 5 builds a BOM-prefixed scheme from one optional byte order mark and then one simple scheme. The mark is optional, so the class does not require one. As encoding forms, UTF-16 and UTF-32 use no byte order mark, which is the disjointness of an encoding form and a byte order mark."@en ;
+    rdfs:label "BOM-prefixed scheme"@en .
+
+uts17:EventB-compressing a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:CompressingCharacterEncodingScheme ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#CompressingCharacterEncodingScheme; class: Classification; claim: functional CompressingCharacterEncodingScheme. Clause 5 says some compressing schemes are unique and some are only reversible. Both kinds are this class. BOCU-1 and Punycode are unique on a string. Compression notes are citations."@en ;
+    rdfs:label "compressing scheme"@en .
+
+uts17:EventB-unicode-schemes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:CharacterEncodingScheme ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#CharacterEncodingScheme; class: Classification; claim: enumeration. Clause 5 names seven Unicode schemes as individuals and does not close the class on those seven. The unqualified names UTF-8, UTF-16, and UTF-32 are two individuals each, a form and a scheme."@en ;
+    rdfs:label "Unicode schemes"@en .
+
+uts17:EventB-byte-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:ByteOrder ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#ByteOrder; class: Classification; claim: enumeration big-endian little-endian. Clause 5.1 names big-endian and little-endian. Default or internally marked is a designation of a stream, not a third individual of this class. The ontology does not close the class."@en ;
+    rdfs:label "byte order"@en .
+
+uts17:EventB-fffe a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:Noncharacter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#Noncharacter; class: Classification; claim: subclass UserDefinedCharacter. Clause 5.1 says the byte-reversed counterpart of the byte order mark is a noncharacter in UTF-16, or outside the UTF-32 codespace. That is a classification of the counterpart, not a choice of endianness."@en ;
+    rdfs:label "reversed mark"@en .
+
+uts17:EventB-character-map a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:CharacterMap ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#CharacterMap; class: Classification; claim: functional CharacterMap. Clause 6 defines a character map as one mapping from abstract characters to serialized bytes across the four levels. The mapping is part of the map. A charset identifier requires that mapping to be unambiguous. CharMapML is a citation."@en ;
+    rdfs:label "character map"@en .
+
+uts17:EventB-simple-map a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:SimpleCharacterMap ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#SimpleCharacterMap; class: Classification; claim: cardinality usesCodedCharacterSet. Clause 6 gives a simple character map one coded character set, one encoding form, and one encoding scheme."@en ;
+    rdfs:label "simple character map"@en .
+
+uts17:EventB-compound-map a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:CompoundCharacterMap ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#CompoundCharacterMap; class: Classification; claim: cardinality usesCodedCharacterSet. Clause 6 gives a compound character map at least two coded character sets and a compound scheme. The repertoire of the map is the union of those sets."@en ;
+    rdfs:label "compound character map"@en .
+
+uts17:EventB-transfer a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:TransferEncodingSyntax ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#TransferEncodingSyntax; class: Classification; claim: disjoint CharacterEncodingScheme. Clause 7 places a transfer encoding syntax outside the four levels and outside a character map. Compression protocols sit outside it as well. A 7bit or 8bit tag names an encoding-form width and does not transform the data."@en ;
+    rdfs:label "transfer encoding syntax"@en .
+
+uts17:EventB-java-width a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:ProgrammingLanguageBinding ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#ProgrammingLanguageBinding; class: Classification; claim: functional fixesCodeUnitWidth. Clause 8 says the Java and C# char type uses 16-bit code units, defined as UTF-16 code units. The width is part of that binding. The report does not fix a width for every binding."@en ;
+    rdfs:label "Java width"@en .
+
+uts17:EventB-repertoire-inclusion a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:ProgrammingLanguageBinding ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#ProgrammingLanguageBinding; class: Classification; claim: cardinality AbstractCharacterRepertoire. Clause 8 says the repertoire of the larger C or C++ character type includes the repertoire of the smaller type. The inclusion is part of the binding."@en ;
+    rdfs:label "binding repertoire inclusion"@en .
+
+uts17:EventB-string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:String ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#String; class: Classification; claim: subclass CodeUnitSequence. Clause 8.1 says a string is a sequence of code units and need not be well-formed. When a string is specified to be a particular encoding form, it must not violate that form. Both facts are true of the string. The string is not an abstract character."@en ;
+    rdfs:label "string"@en .
+
+uts17:EventB-acronyms a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uts17:CharacterEncodingModel ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uts17#CharacterEncodingModel; class: Classification; claim: enumeration. Clause 9 uses acronyms that name constructs of this model as those classes. Acronyms that only label an organization or another standard are not further classes."@en ;
+    rdfs:label "acronyms"@en .

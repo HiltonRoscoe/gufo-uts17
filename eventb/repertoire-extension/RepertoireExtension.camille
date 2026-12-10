@@ -1,0 +1,26 @@
+machine RepertoireExtension /* Abstract machine for clause 2.1. Publication of an amendment that contains additional characters extends an open repertoire. */
+
+sees Uts17RepertoireExtension
+
+variables
+  phase /* Whether the open repertoire has been extended. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ current
+  end
+
+  event extend /* The open repertoire includes the amendment's additional characters. */
+  any repertoire
+  where
+  @grd_phase phase=current
+  @grd_repertoire repertoire∈Repertoire
+  then
+  @act_phase phase ≔ extended
+  end
+
+end

@@ -22,6 +22,12 @@ Definitions in the Turtle are original wording. `uts17:specQuote` is declared an
 
 When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling error. Stop when the specification text does not force the reading.
 
+## Event-B
+
+Read with `skills/eventb-spec-reading/SKILL.md` against Unicode Technical Report #17, revision 9, in `references/tr17-9.html`. The closure document is `https://hiltonroscoe.com/ns/gufo/uts17#model`. That document imports the spine `https://hiltonroscoe.com/ns/gufo/uts17#`, which imports gUFO and `https://hiltonroscoe.com/ns/gufo/markup#`. `ontology/alignment-charmod.ttl` states `markup:alignsWith` and is not an import. `ontology/references.ttl` records citations and is not an import.
+
+Clause 2 is the first transition: adding an abstract character to a fixed repertoire constitutes a new repertoire, and the repertoire already decided stays as it was. That development is `eventb/repertoire-constitution/`. Clause 2.1 is the next transition, and its after-state is not that one: an amendment that contains additional characters extends an open repertoire. That development is `eventb/repertoire-extension/`. Both events have no event class in the closure. A later transition with no event class is recorded, because more than one machine row already names that event. The rows are `eventb/behavior-coverage.ttl`. The reasoned modules do not import `https://hiltonroscoe.com/ns/gufo/eventb-coverage#`. Rodin saves are not committed.
+
 ## Layout
 
 ```
@@ -38,8 +44,12 @@ ontology/extracted-manifest.txt re-extraction of references/
 ontology/provisions.tsv         requirement rows from that extraction
 cq/                             competency-question catalogs the gate executes
 docs/clause-map.md              clause to phase map
+eventb/repertoire-constitution/ Camille for clause 2
+eventb/repertoire-extension/    Camille for clause 2.1
+eventb/behavior-coverage.ttl    Event-B sentence registry
 tests are under src/test/java
 skills/ontology-inconsistency-triage/
+skills/eventb-spec-reading/
 ci/gate.ps1
 ```
 

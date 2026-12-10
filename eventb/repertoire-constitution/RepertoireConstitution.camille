@@ -1,0 +1,27 @@
+machine RepertoireConstitution /* Abstract machine for clause 2. Adding an abstract character to a fixed repertoire constitutes a new repertoire. The repertoire already decided is not changed. */
+
+sees Uts17RepertoireConstitution
+
+variables
+  phase /* Whether a distinct repertoire has been constituted. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ decided
+  end
+
+  event constitute /* A new repertoire object exists. The character and the old repertoire stay distinct. */
+  any repertoire character
+  where
+  @grd_phase phase=decided
+  @grd_repertoire repertoire∈Repertoire
+  @grd_character character∈Character
+  then
+  @act_phase phase ≔ constituted
+  end
+
+end
