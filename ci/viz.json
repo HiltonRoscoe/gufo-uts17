@@ -1,0 +1,7 @@
+{
+  "title": "Unicode Character Encoding Model",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "model": "model.ttl"
+  }
+}

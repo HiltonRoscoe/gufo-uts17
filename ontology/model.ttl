@@ -1,0 +1,571 @@
+@prefix uts17: <https://hiltonroscoe.com/ns/gufo/uts17#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Reference rows are in the spine comment and in docs/clause-map.md.
+# This module does not import UAX #9, UAX #29, the Character Model, or the
+# Unicode Standard. Classes below are this report's constructs.
+# No owner axiom of charmod:Character ("a Unicode code point") is true of
+# uts17:AbstractCharacter. Alignment is ontology/alignment-charmod.ttl.
+
+<https://hiltonroscoe.com/ns/gufo/uts17#model> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uts17#> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    rdfs:label "Unicode character encoding model"@en ;
+    rdfs:comment "Domain module for UTR #17 revision 9. Definitions are original wording."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# The model, and the four levels plus the two related notions
+# ---------------------------------------------------------------------------
+
+uts17:CharacterEncodingModel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage , gufo:AbstractIndividual ;
+    rdfs:label "character encoding model"@en ;
+    skos:definition "The rule-set that places a character encoding in four levels, and names a character map and a transfer encoding syntax beside those levels."@en ;
+    cov:clauseNumber "1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A subclass of markup:FormalLanguage. The publication that states it is an object, not this class."@en .
+
+uts17:AbstractCharacterRepertoire a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "abstract character repertoire"@en ;
+    skos:definition "An unordered set of abstract characters chosen for encoding."@en ;
+    cov:clauseNumber "2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType."@en .
+
+uts17:FixedRepertoire a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:AbstractCharacterRepertoire ;
+    rdfs:label "fixed repertoire"@en ;
+    skos:definition "A repertoire that is closed once chosen. A later addition is a different repertoire, not a growth of this one."@en ;
+    cov:clauseNumber "2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The addition is a difference of identity between repertoires, not a happening this module reifies."@en .
+
+uts17:OpenRepertoire a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:AbstractCharacterRepertoire ;
+    rdfs:label "open repertoire"@en ;
+    skos:definition "A repertoire that is designed to gain abstract characters across published versions."@en ;
+    cov:clauseNumber "2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType."@en .
+
+uts17:FixedRepertoire owl:disjointWith uts17:OpenRepertoire .
+
+uts17:RepertoireVersion a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "repertoire version"@en ;
+    skos:definition "A published edition of an open repertoire, identified by the abstract characters enumerated for that edition."@en ;
+    cov:clauseNumber "2.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The report's note of discontinuities in the earliest Unicode versions is history of those editions. It is not an axiom that every version removes a character."@en .
+
+uts17:AbstractCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "abstract character"@en ;
+    skos:definition "An element of a character repertoire, identified by convention. Identity is not a picture and is not an integer."@en ;
+    cov:clauseNumber "2.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. This owner axiom of the Character Model is false of this class: a character is a Unicode code point. Not a subclass of charmod:Character."@en .
+
+uts17:Glyph a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "glyph"@en ;
+    skos:definition "A visual unit that depicts a character or part of a character. One character may have many shapes, and one shape may stand for more than one character."@en ;
+    cov:clauseNumber "2.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A unit of visual rendering, not a physical ink mark and not a character."@en .
+
+uts17:AbstractCharacter owl:disjointWith uts17:Glyph .
+
+uts17:CompatibilityCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:AbstractCharacter ;
+    rdfs:label "compatibility character"@en ;
+    skos:definition "An abstract character kept so that data from an earlier encoding can be mapped without loss, including characters that would not have been admitted by the Unicode encoding principles."@en ;
+    cov:clauseNumber "2.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The report says there is no definitive list. This class is not an enumeration. This owner axiom of the Character Model is false: the character is a Unicode code point."@en .
+
+uts17:CompatibilityCharacter owl:disjointWith uts17:Glyph .
+
+uts17:RepertoireSubset a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:AbstractCharacterRepertoire ;
+    rdfs:label "repertoire subset"@en ;
+    skos:definition "A repertoire limited to some of the abstract characters of a wider repertoire. An implementation may support a subset rather than the whole universal repertoire."@en ;
+    cov:clauseNumber "2.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The formal subset syntax of ISO/IEC 10646 is cited, not restated."@en .
+
+uts17:CodedCharacterSet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "coded character set"@en ;
+    skos:definition "A mapping from a set of abstract characters to nonnegative integers. The integers need not form a contiguous range."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The Unicode scalar value is definition D76 of the Unicode Standard. This module does not restate that definition."@en .
+
+uts17:CodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "code point"@en ;
+    skos:definition "A nonnegative integer that a coded character set assigns to an abstract character."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A code point is not an abstract character."@en .
+
+uts17:AbstractCharacter owl:disjointWith uts17:CodePoint .
+
+uts17:EncodedCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:AbstractCharacter ;
+    rdfs:label "encoded character"@en ;
+    skos:definition "An abstract character that one coded character set maps to one code point."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The same abstract character may be encoded in more than one coded character set, as more than one encoded character."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uts17:inCodedCharacterSet ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uts17:CodedCharacterSet
+    ] .
+
+uts17:NormativeCharacterName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "normative character name"@en ;
+    skos:definition "A unique name that an SC2 coded character set assigns to an abstract character so the character can be identified across repertoires."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The report does not require this name of every proprietary coded character set."@en .
+
+uts17:AnnotativeCharacterName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "annotative character name"@en ;
+    skos:definition "A name attached to a character as a note. It may change, and it is not part of the encoding."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType."@en .
+
+uts17:NormativeCharacterName owl:disjointWith uts17:AnnotativeCharacterName .
+
+uts17:Codespace a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "codespace"@en ;
+    skos:definition "The numerical space spanned by the nonnegative integers of a coded character set. The integers need not all be available for assignment."@en ;
+    cov:clauseNumber "3.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType."@en .
+
+uts17:CharacterEncodingForm a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "character encoding form"@en ;
+    skos:definition "A mapping from the integers of a coded character set to sequences of code units of a stated width."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. This owner axiom is false: a character encoding form is a quality value. Not a subclass of charmod:CharacterEncodingForm. The byte-level well-formedness rules are section 3.9 of the Unicode Standard, which this report cites and does not copy."@en .
+
+uts17:FixedWidthEncodingForm a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:CharacterEncodingForm ;
+    rdfs:label "fixed-width encoding form"@en ;
+    skos:definition "A character encoding form whose code-unit sequences all have the same length."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType."@en .
+
+uts17:VariableWidthEncodingForm a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:CharacterEncodingForm ;
+    rdfs:label "variable-width encoding form"@en ;
+    skos:definition "A character encoding form whose code-unit sequences are not all the same length."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType."@en .
+
+uts17:FixedWidthEncodingForm owl:disjointWith uts17:VariableWidthEncodingForm .
+
+uts17:CharacterEncodingForm owl:equivalentClass [
+    a owl:Class ;
+    owl:unionOf ( uts17:FixedWidthEncodingForm uts17:VariableWidthEncodingForm )
+] .
+
+uts17:UnicodeEncodingForm a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:CharacterEncodingForm ;
+    rdfs:label "Unicode encoding form"@en ;
+    skos:definition "A character encoding form the report restricts to the Unicode and ISO/IEC 10646 repertoires. UTF-8, UTF-16, and UTF-32 are examples. The class is not closed by those three names, because the same section also describes UCS-2 and UCS-4."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The Character Model closes its Unicode encoding form as exactly three individuals. That closure is not an axiom here."@en .
+
+uts17:CodeUnit a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "code unit"@en ;
+    skos:definition "An integer of a stated binary width. It is the minimal unit of encoded text for processing or interchange in an encoding form."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A code unit is not an abstract character."@en .
+
+uts17:CodeUnit owl:disjointWith uts17:AbstractCharacter .
+uts17:CodeUnit owl:disjointWith uts17:CodePoint .
+
+uts17:EightBitCodeUnit a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:CodeUnit ;
+    rdfs:label "8-bit code unit"@en ;
+    skos:definition "A code unit whose width is eight bits."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uts17:codeUnitWidth ;
+        owl:hasValue "8"^^xsd:positiveInteger
+    ] .
+
+uts17:SixteenBitCodeUnit a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:CodeUnit ;
+    rdfs:label "16-bit code unit"@en ;
+    skos:definition "A code unit whose width is sixteen bits."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uts17:codeUnitWidth ;
+        owl:hasValue "16"^^xsd:positiveInteger
+    ] .
+
+uts17:ThirtyTwoBitCodeUnit a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:CodeUnit ;
+    rdfs:label "32-bit code unit"@en ;
+    skos:definition "A code unit whose width is thirty-two bits."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uts17:codeUnitWidth ;
+        owl:hasValue "32"^^xsd:positiveInteger
+    ] .
+
+uts17:CodeUnitSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "code unit sequence"@en ;
+    skos:definition "A sequence of code units produced or consumed by a character encoding form."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. Member order inside the sequence is not a further class. The three interpretations below are the report's reading of a sequence."@en .
+
+uts17:IllFormedCodeUnitSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:CodeUnitSequence ;
+    rdfs:label "ill-formed code unit sequence"@en ;
+    skos:definition "A code unit sequence that is incomplete or that fails to match the encoding form."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType."@en .
+
+uts17:UnassignedCodeUnitSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:CodeUnitSequence ;
+    rdfs:label "unassigned code unit sequence"@en ;
+    skos:definition "A code unit sequence that denotes a code point the coded character set has not assigned."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. An example in the report that names Unicode 5.0 is not a claim about a later version."@en .
+
+uts17:AssignedCodeUnitSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:CodeUnitSequence ;
+    rdfs:label "assigned code unit sequence"@en ;
+    skos:definition "A code unit sequence that denotes an encoded character."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType."@en .
+
+uts17:IllFormedCodeUnitSequence owl:disjointWith uts17:UnassignedCodeUnitSequence .
+uts17:IllFormedCodeUnitSequence owl:disjointWith uts17:AssignedCodeUnitSequence .
+uts17:UnassignedCodeUnitSequence owl:disjointWith uts17:AssignedCodeUnitSequence .
+
+uts17:UserDefinedCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:EncodedCharacter ;
+    rdfs:label "user-defined character"@en ;
+    skos:definition "An assigned encoded character whose meaning is an agreement among parties, outside the standard."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType."@en .
+
+uts17:Noncharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:UserDefinedCharacter ;
+    rdfs:label "noncharacter"@en ;
+    skos:definition "A user-defined character reserved for internal use and not intended for public interchange."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The report calls this a kind of internal-use user-defined character."@en .
+
+uts17:CharacterEncodingScheme a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "character encoding scheme"@en ;
+    skos:definition "A reversible transformation from sequences of code units to sequences of bytes."@en ;
+    cov:clauseNumber "5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A scheme is not an encoding form. The report says the unqualified names UTF-8, UTF-16, and UTF-32 are ambiguous between the two, so each name is two individuals."@en .
+
+uts17:CharacterEncodingForm owl:disjointWith uts17:CharacterEncodingScheme .
+
+uts17:SimpleCharacterEncodingScheme a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:CharacterEncodingScheme ;
+    rdfs:label "simple character encoding scheme"@en ;
+    skos:definition "A character encoding scheme that maps each code unit to one unique byte sequence, in code-unit order."@en ;
+    cov:clauseNumber "5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. Uniqueness of the byte sequence is the axiom. A list of those bytes is not a second class."@en .
+
+uts17:CompoundCharacterEncodingScheme a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:CharacterEncodingScheme ;
+    rdfs:label "compound character encoding scheme"@en ;
+    skos:definition "A character encoding scheme that is not a one-to-one serialization of each code unit. The report uses this for a shift among simple schemes and, separately, for an optional byte order mark in front of one simple scheme."@en ;
+    cov:clauseNumber "5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The two-or-more-schemes sentence is not an axiom of the byte-order-mark schemes. Those schemes are the other subclass."@en .
+
+uts17:ShiftCompoundScheme a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:CompoundCharacterEncodingScheme ;
+    rdfs:label "shift compound scheme"@en ;
+    skos:definition "A compound scheme that uses two or more simple schemes and a shift, such as an escape, that is not itself one of those simple schemes."@en ;
+    cov:clauseNumber "5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uts17:shiftsAmong ;
+        owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+        owl:onClass uts17:SimpleCharacterEncodingScheme
+    ] .
+
+uts17:BomPrefixedScheme a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:CompoundCharacterEncodingScheme ;
+    rdfs:label "BOM-prefixed scheme"@en ;
+    skos:definition "A compound scheme made of one optional byte order mark and then one simple scheme. The mark selects the byte order of that simple scheme."@en ;
+    cov:clauseNumber "5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The report describes UTF-16 and UTF-32 schemes this way. The mark is optional, so this class does not require one."@en .
+
+uts17:ShiftCompoundScheme owl:disjointWith uts17:BomPrefixedScheme .
+uts17:SimpleCharacterEncodingScheme owl:disjointWith uts17:CompoundCharacterEncodingScheme .
+
+uts17:CompressingCharacterEncodingScheme a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:CharacterEncodingScheme ;
+    rdfs:label "compressing character encoding scheme"@en ;
+    skos:definition "A character encoding scheme that maps a code unit sequence to a shorter byte sequence. Some of these maps are unique, and some are only reversible."@en ;
+    cov:clauseNumber "5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. Compression protocols that sit outside a character encoding scheme are not this class."@en .
+
+uts17:CompressingCharacterEncodingScheme owl:disjointWith uts17:SimpleCharacterEncodingScheme .
+uts17:CompressingCharacterEncodingScheme owl:disjointWith uts17:CompoundCharacterEncodingScheme .
+
+uts17:CharacterEncodingScheme owl:equivalentClass [
+    a owl:Class ;
+    owl:unionOf (
+        uts17:SimpleCharacterEncodingScheme
+        uts17:CompoundCharacterEncodingScheme
+        uts17:CompressingCharacterEncodingScheme
+    )
+] .
+
+uts17:ByteOrder a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "byte order"@en ;
+    skos:definition "Which end of a multi-byte integer is stored at the lower address. The report names big-endian and little-endian."@en ;
+    cov:clauseNumber "5.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType."@en .
+
+uts17:ByteOrderMark a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "byte order mark"@en ;
+    skos:definition "An optional mark at the start of a BOM-prefixed scheme. An encoding form does not use one."@en ;
+    cov:clauseNumber "5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The report says a BOM is never used when UTF-16 or UTF-32 is an encoding form."@en .
+
+uts17:CharacterEncodingForm owl:disjointWith uts17:ByteOrderMark .
+
+uts17:CharacterMap a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "character map"@en ;
+    skos:definition "A mapping from a sequence of abstract characters to a serialized sequence of bytes, across the levels of the model, in one step."@en ;
+    cov:clauseNumber "6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. UTR #22 is the XML syntax for writing a character map. That syntax is cited, not axiomatized."@en .
+
+uts17:SimpleCharacterMap a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:CharacterMap ;
+    rdfs:label "simple character map"@en ;
+    skos:definition "A character map that uses one coded character set, one encoding form, and one encoding scheme."@en ;
+    cov:clauseNumber "6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uts17:usesCodedCharacterSet ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uts17:CodedCharacterSet
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty uts17:usesEncodingForm ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uts17:CharacterEncodingForm
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty uts17:usesEncodingScheme ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uts17:CharacterEncodingScheme
+    ] .
+
+uts17:CompoundCharacterMap a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:CharacterMap ;
+    rdfs:label "compound character map"@en ;
+    skos:definition "A character map whose encoding scheme is compound, so more than one coded character set contributes to the repertoire."@en ;
+    cov:clauseNumber "6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uts17:usesCodedCharacterSet ;
+        owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+        owl:onClass uts17:CodedCharacterSet
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty uts17:usesEncodingScheme ;
+        owl:someValuesFrom uts17:CompoundCharacterEncodingScheme
+    ] .
+
+uts17:SimpleCharacterMap owl:disjointWith uts17:CompoundCharacterMap .
+
+uts17:TransferEncodingSyntax a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "transfer encoding syntax"@en ;
+    skos:definition "A reversible transform of encoded data, which may include text. It sits outside the four levels. It is not a compression protocol."@en ;
+    cov:clauseNumber "7" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The IAB model folds this in as a third level. This report keeps it outside the four-level model. RFC 2130 is cited, not imported."@en .
+
+uts17:TransferEncodingSyntax owl:disjointWith uts17:AbstractCharacterRepertoire .
+uts17:TransferEncodingSyntax owl:disjointWith uts17:CodedCharacterSet .
+uts17:TransferEncodingSyntax owl:disjointWith uts17:CharacterEncodingForm .
+uts17:TransferEncodingSyntax owl:disjointWith uts17:CharacterEncodingScheme .
+uts17:TransferEncodingSyntax owl:disjointWith uts17:CharacterMap .
+
+uts17:CharacterMap owl:disjointWith uts17:AbstractCharacterRepertoire .
+uts17:CharacterMap owl:disjointWith uts17:CodedCharacterSet .
+uts17:CharacterMap owl:disjointWith uts17:CharacterEncodingForm .
+uts17:CharacterMap owl:disjointWith uts17:CharacterEncodingScheme .
+
+uts17:EightBitCodeUnit owl:disjointWith uts17:SixteenBitCodeUnit .
+uts17:EightBitCodeUnit owl:disjointWith uts17:ThirtyTwoBitCodeUnit .
+uts17:SixteenBitCodeUnit owl:disjointWith uts17:ThirtyTwoBitCodeUnit .
+
+uts17:AbstractCharacterRepertoire owl:disjointWith uts17:CodedCharacterSet .
+uts17:AbstractCharacterRepertoire owl:disjointWith uts17:CharacterEncodingForm .
+uts17:AbstractCharacterRepertoire owl:disjointWith uts17:CharacterEncodingScheme .
+uts17:CodedCharacterSet owl:disjointWith uts17:CharacterEncodingForm .
+uts17:CodedCharacterSet owl:disjointWith uts17:CharacterEncodingScheme .
+
+uts17:ProgrammingLanguageBinding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "programming language binding"@en ;
+    skos:definition "A choice, made by a programming language, of the code unit width used for character data. The report does not fix that width for every language."@en ;
+    cov:clauseNumber "8" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. C and C++ leave the width implementation-defined. No single width is an axiom of every binding."@en .
+
+uts17:String a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts17:CodeUnitSequence ;
+    rdfs:label "string"@en ;
+    skos:definition "A sequence of code units. A string need not be a well-formed sequence of the encoding form the binding names."@en ;
+    cov:clauseNumber "8.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. This owner axiom of charmod:CharacterString is false: a string is a sequence of characters. The report's string aligns with a sequence of code units."@en .
+
+uts17:String owl:disjointWith uts17:AbstractCharacter .
+
+# Acronyms in section 9 that name constructs of this model are the classes above.
+# Acronyms that only label another standard or an organization are citation labels,
+# not further classes. See docs/clause-map.md.
+
+# ---------------------------------------------------------------------------
+# Properties
+# ---------------------------------------------------------------------------
+
+uts17:versionOf a owl:ObjectProperty ;
+    rdfs:label "version of"@en ;
+    skos:definition "Relates a repertoire version to the open repertoire it enumerates."@en ;
+    rdfs:domain uts17:RepertoireVersion ;
+    rdfs:range uts17:OpenRepertoire ;
+    cov:clauseNumber "2.1" .
+
+uts17:additiveSince a owl:DatatypeProperty ;
+    rdfs:label "additive since"@en ;
+    skos:definition "The version from which the report says the Unicode repertoire no longer removes a character."@en ;
+    rdfs:domain uts17:OpenRepertoire ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "2.1" .
+
+uts17:subsetOf a owl:ObjectProperty ;
+    rdfs:label "subset of"@en ;
+    skos:definition "Relates a repertoire subset to the wider repertoire it limits."@en ;
+    rdfs:domain uts17:RepertoireSubset ;
+    rdfs:range uts17:AbstractCharacterRepertoire ;
+    cov:clauseNumber "2.4" .
+
+uts17:inCodedCharacterSet a owl:ObjectProperty ;
+    rdfs:label "in coded character set"@en ;
+    skos:definition "Relates an encoded character to the one coded character set that assigns it."@en ;
+    rdfs:domain uts17:EncodedCharacter ;
+    rdfs:range uts17:CodedCharacterSet ;
+    cov:clauseNumber "3" .
+
+uts17:codePointValue a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "code point value"@en ;
+    skos:definition "The nonnegative integer a coded character set assigns to an encoded character. One encoded character has one such integer."@en ;
+    rdfs:domain uts17:EncodedCharacter ;
+    rdfs:range xsd:nonNegativeInteger ;
+    cov:clauseNumber "3" .
+
+uts17:hasCharacterName a owl:ObjectProperty ;
+    rdfs:label "has character name"@en ;
+    skos:definition "Relates an abstract character to a name. The name may be normative or only annotative."@en ;
+    rdfs:domain uts17:AbstractCharacter ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( uts17:NormativeCharacterName uts17:AnnotativeCharacterName ) ] ;
+    cov:clauseNumber "3.1" .
+
+uts17:lowerBound a owl:DatatypeProperty ;
+    rdfs:label "lower bound"@en ;
+    skos:definition "The least integer of a codespace."@en ;
+    rdfs:domain uts17:Codespace ;
+    rdfs:range xsd:nonNegativeInteger ;
+    cov:clauseNumber "3.2" .
+
+uts17:upperBound a owl:DatatypeProperty ;
+    rdfs:label "upper bound"@en ;
+    skos:definition "The greatest integer of a codespace."@en ;
+    rdfs:domain uts17:Codespace ;
+    rdfs:range xsd:nonNegativeInteger ;
+    cov:clauseNumber "3.2" .
+
+uts17:codeUnitWidth a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "code unit width"@en ;
+    skos:definition "The binary width of a code unit, in bits."@en ;
+    rdfs:domain uts17:CodeUnit ;
+    rdfs:range xsd:positiveInteger ;
+    cov:clauseNumber "4" .
+
+uts17:usesCodeUnit a owl:ObjectProperty ;
+    rdfs:label "uses code unit"@en ;
+    skos:definition "Relates an encoding form to the code unit width it sequences."@en ;
+    rdfs:domain uts17:CharacterEncodingForm ;
+    rdfs:range uts17:CodeUnit ;
+    cov:clauseNumber "4" .
+
+uts17:shiftsAmong a owl:ObjectProperty ;
+    rdfs:label "shifts among"@en ;
+    skos:definition "Relates a shift compound scheme to a simple scheme it alternates with another."@en ;
+    rdfs:domain uts17:ShiftCompoundScheme ;
+    rdfs:range uts17:SimpleCharacterEncodingScheme ;
+    cov:clauseNumber "5" .
+
+uts17:byteOrder a owl:ObjectProperty ;
+    rdfs:label "byte order"@en ;
+    skos:definition "Relates a simple scheme that serializes units wider than a byte to the byte order it uses."@en ;
+    rdfs:domain uts17:SimpleCharacterEncodingScheme ;
+    rdfs:range uts17:ByteOrder ;
+    cov:clauseNumber "5.1" .
+
+uts17:usesCodedCharacterSet a owl:ObjectProperty ;
+    rdfs:label "uses coded character set"@en ;
+    skos:definition "Relates a character map to a coded character set it includes."@en ;
+    rdfs:domain uts17:CharacterMap ;
+    rdfs:range uts17:CodedCharacterSet ;
+    cov:clauseNumber "6" .
+
+uts17:usesEncodingForm a owl:ObjectProperty ;
+    rdfs:label "uses encoding form"@en ;
+    skos:definition "Relates a character map to an encoding form it includes."@en ;
+    rdfs:domain uts17:CharacterMap ;
+    rdfs:range uts17:CharacterEncodingForm ;
+    cov:clauseNumber "6" .
+
+uts17:usesEncodingScheme a owl:ObjectProperty ;
+    rdfs:label "uses encoding scheme"@en ;
+    skos:definition "Relates a character map to an encoding scheme it includes."@en ;
+    rdfs:domain uts17:CharacterMap ;
+    rdfs:range uts17:CharacterEncodingScheme ;
+    cov:clauseNumber "6" .
+
+uts17:fixesCodeUnitWidth a owl:DatatypeProperty ;
+    rdfs:label "fixes code unit width"@en ;
+    skos:definition "The code unit width, in bits, when a programming language binding fixes one. Absent when the report leaves the width implementation-defined."@en ;
+    rdfs:domain uts17:ProgrammingLanguageBinding ;
+    rdfs:range xsd:positiveInteger ;
+    cov:clauseNumber "8" .

@@ -1,0 +1,170 @@
+@prefix uts17: <https://hiltonroscoe.com/ns/gufo/uts17#> .
+@prefix charmod: <https://hiltonroscoe.com/ns/gufo/charmod#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Domain questions. A negative is an inconsistency probe or an asserted disjoint.
+# The gate also executes cq/foundational-cq.ttl.
+
+<https://hiltonroscoe.com/ns/gufo/uts17#model-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Character Encoding Model competency questions"@en ;
+    rdfs:comment "Questions about the four levels, the examples, and the Character Model alignment."@en .
+
+uts17:cq-publication-defines-model a cq:Question ;
+    cq:id "publication-defines-model" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uts17: <https://hiltonroscoe.com/ns/gufo/uts17#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { uts17:utr17 markup:defines uts17:unicodeCharacterEncodingModel }
+        """ .
+
+uts17:cq-unicode-repertoire-open a cq:Question ;
+    cq:id "unicode-repertoire-open" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uts17: <https://hiltonroscoe.com/ns/gufo/uts17#>
+        ASK { uts17:unicodeRepertoire a uts17:OpenRepertoire }
+        """ .
+
+uts17:cq-character-glyph-disjoint a cq:Question ;
+    cq:id "character-glyph-disjoint" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uts17:AbstractCharacter ;
+    cq:right uts17:Glyph .
+
+uts17:cq-character-codepoint-disjoint a cq:Question ;
+    cq:id "character-codepoint-disjoint" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uts17:AbstractCharacter ;
+    cq:right uts17:CodePoint .
+
+uts17:cq-form-scheme-disjoint a cq:Question ;
+    cq:id "form-scheme-disjoint" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uts17:CharacterEncodingForm ;
+    cq:right uts17:CharacterEncodingScheme .
+
+uts17:cq-tes-scheme-disjoint a cq:Question ;
+    cq:id "tes-scheme-disjoint" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uts17:TransferEncodingSyntax ;
+    cq:right uts17:CharacterEncodingScheme .
+
+uts17:cq-utf8-form-variable a cq:Question ;
+    cq:id "utf8-form-variable" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uts17: <https://hiltonroscoe.com/ns/gufo/uts17#>
+        ASK { uts17:utf8Form a uts17:VariableWidthEncodingForm }
+        """ .
+
+uts17:cq-utf8-scheme-simple a cq:Question ;
+    cq:id "utf8-scheme-simple" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uts17: <https://hiltonroscoe.com/ns/gufo/uts17#>
+        ASK { uts17:utf8Scheme a uts17:SimpleCharacterEncodingScheme }
+        """ .
+
+uts17:cq-utf16-scheme-bom a cq:Question ;
+    cq:id "utf16-scheme-bom" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uts17: <https://hiltonroscoe.com/ns/gufo/uts17#>
+        ASK { uts17:utf16Scheme a uts17:BomPrefixedScheme }
+        """ .
+
+uts17:cq-simple-map a cq:Question ;
+    cq:id "simple-map" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uts17: <https://hiltonroscoe.com/ns/gufo/uts17#>
+        ASK {
+            uts17:sampleSimpleMap a uts17:SimpleCharacterMap ;
+                uts17:usesEncodingForm uts17:utf8Form ;
+                uts17:usesEncodingScheme uts17:utf8Scheme .
+        }
+        """ .
+
+uts17:cq-ill-formed-string a cq:Question ;
+    cq:id "ill-formed-string" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uts17: <https://hiltonroscoe.com/ns/gufo/uts17#>
+        ASK { uts17:transientString a uts17:String , uts17:IllFormedCodeUnitSequence }
+        """ .
+
+uts17:cq-aligns-character a cq:Question ;
+    cq:id "aligns-character" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uts17: <https://hiltonroscoe.com/ns/gufo/uts17#>
+        PREFIX charmod: <https://hiltonroscoe.com/ns/gufo/charmod#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { uts17:AbstractCharacter markup:alignsWith charmod:Character }
+        """ .
+
+uts17:cq-simple-map-second-ccs a cq:Question ;
+    cq:id "simple-map-second-ccs" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uts17: <https://hiltonroscoe.com/ns/gufo/uts17#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        uts17:usesCodedCharacterSet a owl:ObjectProperty .
+        uts17:otherCodedCharacterSet a uts17:CodedCharacterSet .
+        uts17:unicodeCodedCharacterSet owl:differentFrom uts17:otherCodedCharacterSet .
+        uts17:sampleSimpleMap uts17:usesCodedCharacterSet uts17:otherCodedCharacterSet .
+        """ .
+
+uts17:cq-form-is-not-scheme a cq:Question ;
+    cq:id "form-is-not-scheme" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uts17: <https://hiltonroscoe.com/ns/gufo/uts17#> .
+        uts17:utf8Form a uts17:CharacterEncodingScheme .
+        """ .
+
+uts17:cq-character-is-not-codepoint a cq:Question ;
+    cq:id "character-is-not-codepoint" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uts17: <https://hiltonroscoe.com/ns/gufo/uts17#> .
+        uts17:sampleCharacter a uts17:CodePoint .
+        """ .
+
+uts17:cq-string-not-disjoint-ill-formed a cq:Question ;
+    cq:id "string-not-disjoint-ill-formed" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uts17: <https://hiltonroscoe.com/ns/gufo/uts17#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        uts17:String owl:disjointWith uts17:IllFormedCodeUnitSequence .
+        """ .

@@ -1,0 +1,40 @@
+@prefix uts17: <https://hiltonroscoe.com/ns/gufo/uts17#> .
+@prefix charmod: <https://hiltonroscoe.com/ns/gufo/charmod#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Alignment module. The only module that states markup:alignsWith.
+# T2: the cited Character Model is the undated http://www.w3.org/TR/charmod .
+# gUFO-CharMod models the Recommendation of 15 February 2005.
+# This module does not owl:imports https://hiltonroscoe.com/ns/gufo/charmod# .
+# None of these classes is rdfs:subClassOf a charmod class.
+#
+# uts17:AbstractCharacter. This owner axiom is false: a character is a Unicode code point.
+# uts17:Glyph. No owner axiom is false: a glyph is a visual unit and not a character.
+#   Editions differ, so the row is still not a subclass.
+# uts17:CodeUnit. No owner axiom is false: a code unit is not a character.
+# uts17:CharacterEncodingForm. This owner axiom is false: the form is a quality value.
+# uts17:CharacterEncodingScheme. This owner axiom is false: the scheme is a quality value.
+# uts17:CompatibilityCharacter. This owner axiom is false: it is a Unicode code point.
+# uts17:String. This owner axiom of charmod:CharacterString is false: a string is a
+#   sequence of characters. The report's string is a sequence of code units,
+#   which is the idea of charmod:CodeUnitString. Editions differ, so not a subclass.
+# uts17:UnicodeEncodingForm. The Character Model closes the class as three individuals.
+#   This report does not. Not a subclass.
+
+<https://hiltonroscoe.com/ns/gufo/uts17#alignment-charmod> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uts17#> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    rdfs:label "Alignment to the Character Model"@en ;
+    rdfs:comment "alignsWith only. Not an import of the Character Model and not a subclass."@en .
+
+uts17:AbstractCharacter markup:alignsWith charmod:Character .
+uts17:Glyph markup:alignsWith charmod:Glyph .
+uts17:CodeUnit markup:alignsWith charmod:CodeUnit .
+uts17:CharacterEncodingForm markup:alignsWith charmod:CharacterEncodingForm .
+uts17:CharacterEncodingScheme markup:alignsWith charmod:CharacterEncodingScheme .
+uts17:CompatibilityCharacter markup:alignsWith charmod:CompatibilityCharacter .
+uts17:String markup:alignsWith charmod:CodeUnitString .
+uts17:UnicodeEncodingForm markup:alignsWith charmod:UnicodeEncodingForm .

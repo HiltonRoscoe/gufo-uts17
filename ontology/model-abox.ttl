@@ -1,0 +1,188 @@
+@prefix uts17: <https://hiltonroscoe.com/ns/gufo/uts17#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Example individuals. Integers here show the shape of a mapping.
+# They are not assignments the report makes in its code charts.
+# The report's Unicode 5.0 illustrations are not copied as current facts.
+
+<https://hiltonroscoe.com/ns/gufo/uts17#model-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uts17#> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    rdfs:label "Unicode character encoding model examples"@en ;
+    rdfs:comment "A-box for the encoding model. Not a copy of the Unicode code charts."@en .
+
+uts17:utr17 a markup:NormativePublication ;
+    rdfs:label "Unicode Technical Report #17, revision 9"@en ;
+    rdfs:comment "The pinned report of 2022-11-11. Informative for Unicode conformance, and citable as a normative reference by other specifications. Not a host specification: it does not state an implementation conformance clause."@en ;
+    markup:defines uts17:unicodeCharacterEncodingModel .
+
+uts17:unicodeCharacterEncodingModel a uts17:CharacterEncodingModel ;
+    rdfs:label "Unicode character encoding model"@en .
+
+uts17:unicodeRepertoire a uts17:OpenRepertoire ;
+    rdfs:label "Unicode repertoire"@en ;
+    uts17:additiveSince "2.0" .
+
+uts17:unicodeRepertoireVersion2 a uts17:RepertoireVersion ;
+    rdfs:label "Unicode repertoire from version 2.0"@en ;
+    uts17:versionOf uts17:unicodeRepertoire .
+
+uts17:legacyFixedRepertoire a uts17:FixedRepertoire ;
+    rdfs:label "example fixed repertoire"@en ;
+    rdfs:comment "A closed repertoire, as the report describes for most encodings. Not a catalogue number from the report."@en .
+
+uts17:sampleCharacter a uts17:AbstractCharacter ;
+    rdfs:label "sample abstract character"@en .
+
+uts17:sampleGlyph a uts17:Glyph ;
+    rdfs:label "sample glyph"@en ;
+    rdfs:comment "One visual unit for the sample character. The report's letter-a figure shows that more than one glyph can depict one character."@en .
+
+uts17:ligatureGlyph a uts17:Glyph ;
+    rdfs:label "sample ligature glyph"@en ;
+    rdfs:comment "A single visual unit that can depict a sequence of characters. It is not itself an abstract character."@en .
+
+uts17:sampleCompatibilityCharacter a uts17:CompatibilityCharacter ;
+    rdfs:label "sample compatibility character"@en .
+
+uts17:implementationSubset a uts17:RepertoireSubset ;
+    rdfs:label "implementation subset"@en ;
+    uts17:subsetOf uts17:unicodeRepertoire .
+
+uts17:unicodeCodedCharacterSet a uts17:CodedCharacterSet ;
+    rdfs:label "Unicode coded character set"@en .
+
+uts17:otherCodedCharacterSet a uts17:CodedCharacterSet ;
+    rdfs:label "example second coded character set"@en .
+
+uts17:unicodeCodedCharacterSet owl:differentFrom uts17:otherCodedCharacterSet .
+
+uts17:sampleEncodedCharacter a uts17:EncodedCharacter ;
+    rdfs:label "sample encoded character"@en ;
+    uts17:inCodedCharacterSet uts17:unicodeCodedCharacterSet ;
+    uts17:codePointValue "65"^^xsd:nonNegativeInteger ;
+    rdfs:comment "The integer shows a single assignment. The report does not state that this integer is that character."@en .
+
+uts17:sampleNormativeName a uts17:NormativeCharacterName ;
+    rdfs:label "sample normative name"@en .
+
+uts17:sampleAnnotativeName a uts17:AnnotativeCharacterName ;
+    rdfs:label "sample annotative name"@en .
+
+uts17:sampleCharacter uts17:hasCharacterName uts17:sampleAnnotativeName .
+
+uts17:unicodeCodespace a uts17:Codespace ;
+    rdfs:label "Unicode codespace"@en ;
+    uts17:lowerBound "0"^^xsd:nonNegativeInteger ;
+    uts17:upperBound "1114111"^^xsd:nonNegativeInteger ;
+    rdfs:comment "The report writes this bound as 0..10FFFF."@en .
+
+uts17:sevenBitCodespace a uts17:Codespace ;
+    rdfs:label "7-bit codespace"@en ;
+    uts17:lowerBound "0"^^xsd:nonNegativeInteger ;
+    uts17:upperBound "127"^^xsd:nonNegativeInteger .
+
+uts17:unicodeCodespace owl:differentFrom uts17:sevenBitCodespace .
+
+uts17:utf8CodeUnit a uts17:EightBitCodeUnit ;
+    rdfs:label "UTF-8 code unit"@en .
+
+uts17:utf16CodeUnit a uts17:SixteenBitCodeUnit ;
+    rdfs:label "UTF-16 code unit"@en .
+
+uts17:utf32CodeUnit a uts17:ThirtyTwoBitCodeUnit ;
+    rdfs:label "UTF-32 code unit"@en .
+
+uts17:utf8Form a uts17:VariableWidthEncodingForm , uts17:UnicodeEncodingForm ;
+    rdfs:label "UTF-8 encoding form"@en ;
+    uts17:usesCodeUnit uts17:utf8CodeUnit .
+
+uts17:utf16Form a uts17:VariableWidthEncodingForm , uts17:UnicodeEncodingForm ;
+    rdfs:label "UTF-16 encoding form"@en ;
+    uts17:usesCodeUnit uts17:utf16CodeUnit .
+
+uts17:utf32Form a uts17:FixedWidthEncodingForm , uts17:UnicodeEncodingForm ;
+    rdfs:label "UTF-32 encoding form"@en ;
+    uts17:usesCodeUnit uts17:utf32CodeUnit .
+
+uts17:ucs2Form a uts17:FixedWidthEncodingForm ;
+    rdfs:label "UCS-2 encoding form"@en ;
+    rdfs:comment "A fixed-width form in the report's table. Not asserted to be one of UTF-8, UTF-16, or UTF-32."@en .
+
+uts17:bigEndian a uts17:ByteOrder ;
+    rdfs:label "big-endian"@en .
+
+uts17:littleEndian a uts17:ByteOrder ;
+    rdfs:label "little-endian"@en .
+
+uts17:bigEndian owl:differentFrom uts17:littleEndian .
+
+uts17:utf8Scheme a uts17:SimpleCharacterEncodingScheme ;
+    rdfs:label "UTF-8 encoding scheme"@en ;
+    rdfs:comment "A simple scheme, distinct from the UTF-8 encoding form. The report says the scheme is trivially derived from the form and that the shared name is still two levels."@en .
+
+uts17:utf16BeScheme a uts17:SimpleCharacterEncodingScheme ;
+    rdfs:label "UTF-16BE encoding scheme"@en ;
+    uts17:byteOrder uts17:bigEndian .
+
+uts17:utf16LeScheme a uts17:SimpleCharacterEncodingScheme ;
+    rdfs:label "UTF-16LE encoding scheme"@en ;
+    uts17:byteOrder uts17:littleEndian .
+
+uts17:utf32BeScheme a uts17:SimpleCharacterEncodingScheme ;
+    rdfs:label "UTF-32BE encoding scheme"@en ;
+    uts17:byteOrder uts17:bigEndian .
+
+uts17:utf32LeScheme a uts17:SimpleCharacterEncodingScheme ;
+    rdfs:label "UTF-32LE encoding scheme"@en ;
+    uts17:byteOrder uts17:littleEndian .
+
+uts17:utf16Scheme a uts17:BomPrefixedScheme ;
+    rdfs:label "UTF-16 encoding scheme"@en ;
+    rdfs:comment "The report calls this a compound scheme: an optional byte order mark, then a simple scheme."@en .
+
+uts17:utf32Scheme a uts17:BomPrefixedScheme ;
+    rdfs:label "UTF-32 encoding scheme"@en .
+
+uts17:exampleShiftHigh a uts17:SimpleCharacterEncodingScheme ;
+    rdfs:label "example high simple scheme"@en .
+
+uts17:exampleShiftLow a uts17:SimpleCharacterEncodingScheme ;
+    rdfs:label "example low simple scheme"@en .
+
+uts17:exampleShiftScheme a uts17:ShiftCompoundScheme ;
+    rdfs:label "example shift compound scheme"@en ;
+    uts17:shiftsAmong uts17:exampleShiftHigh , uts17:exampleShiftLow ;
+    rdfs:comment "Shows two simple schemes under one shift. Not an ISO 2022 registration."@en .
+
+uts17:sampleSimpleMap a uts17:SimpleCharacterMap ;
+    rdfs:label "sample simple character map"@en ;
+    uts17:usesCodedCharacterSet uts17:unicodeCodedCharacterSet ;
+    uts17:usesEncodingForm uts17:utf8Form ;
+    uts17:usesEncodingScheme uts17:utf8Scheme .
+
+uts17:sampleCompoundMap a uts17:CompoundCharacterMap ;
+    rdfs:label "sample compound character map"@en ;
+    uts17:usesCodedCharacterSet uts17:unicodeCodedCharacterSet , uts17:otherCodedCharacterSet ;
+    uts17:usesEncodingScheme uts17:exampleShiftScheme .
+
+uts17:base64 a uts17:TransferEncodingSyntax ;
+    rdfs:label "base64"@en ;
+    rdfs:comment "One transfer encoding syntax named in the report. Not a character encoding scheme."@en .
+
+uts17:javaBinding a uts17:ProgrammingLanguageBinding ;
+    rdfs:label "Java character binding"@en ;
+    uts17:fixesCodeUnitWidth "16"^^xsd:positiveInteger ;
+    rdfs:comment "The report says the Java char type uses 16-bit code units, defined as UTF-16 code units. A Java string is still not necessarily well-formed UTF-16."@en .
+
+uts17:cBinding a uts17:ProgrammingLanguageBinding ;
+    rdfs:label "C character binding"@en ;
+    rdfs:comment "The report leaves the width of char and wchar_t implementation-defined. This individual states no width."@en .
+
+uts17:transientString a uts17:String , uts17:IllFormedCodeUnitSequence ;
+    rdfs:label "transient ill-formed string"@en ;
+    rdfs:comment "The report says a string may be in a transient state that is not well-formed UTF-16. This individual is a string and an ill-formed sequence."@en .
