@@ -1,0 +1,35 @@
+machine RepertoireConstitution_flag /* Superposition. phase is retained. constitutedFlag is the machine view of a new repertoire having been constituted. The gluing invariant is phase = constituted exactly when constitutedFlag is TRUE. */
+
+refines RepertoireConstitution
+
+sees Uts17RepertoireConstitution
+
+variables
+  phase /* Retained from RepertoireConstitution. */
+  constitutedFlag /* A distinct fixed repertoire was constituted. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag constitutedFlag∈BOOL
+  @glue phase=constituted⇔constitutedFlag=TRUE /* Gluing invariant. Constituted is exactly a new repertoire object. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ decided
+  @init_flag constitutedFlag ≔ FALSE
+  end
+
+  event constitute /* Same guards as the abstract event. Sets the flag as the phase becomes constituted. */
+  refines constitute
+  any repertoire character
+  where
+  @grd_phase phase=decided
+  @grd_repertoire repertoire∈Repertoire
+  @grd_character character∈Character
+  then
+  @act_phase phase ≔ constituted
+  @act_flag constitutedFlag ≔ TRUE
+  end
+
+end

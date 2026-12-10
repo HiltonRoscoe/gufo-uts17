@@ -1,0 +1,15 @@
+context Uts17RepertoireConstitution /* Shallow carriers for clause 2. Repertoire is uts17:FixedRepertoire. Character is uts17:AbstractCharacter. Phase is machine state and is not a gUFO class. Open repertoires are not in this set. The model module does not import this file. */
+
+sets
+  Repertoire /* Individuals of uts17:FixedRepertoire. */
+  Character /* Individuals of uts17:AbstractCharacter. The added character is not the new repertoire. */
+  Phase /* decided or constituted. Not an OWL class. */
+
+constants
+  decided
+  constituted
+
+axioms
+  @phases partition(Phase,{decided},{constituted}) /* The two phases are distinct and exhaust Phase. */
+
+end
